@@ -236,6 +236,35 @@ $ conftest test -o json -p examples/kubernetes/policy examples/kubernetes/deploy
 ]
 ```
 
+JSON output groups results by input file and policy namespace. Each group has a
+`successes` count. Failures include messages and any metadata supplied by the
+policy. The `failures`, `warnings`, `exceptions`, and `skipped` arrays are
+omitted when empty.
+
+To summarize a saved JSON report across all files and namespaces, use `jq`:
+
+```sh
+jq '
+  reduce .[] as $result (
+    {passed: 0, failures: 0, warnings: 0, exceptions: 0, skipped: 0};
+    .passed += $result.successes |
+    .failures += ($result.failures | length) |
+    .warnings += ($result.warnings | length) |
+    .exceptions += ($result.exceptions | length) |
+    .skipped += ($result.skipped | length)
+  ) |
+  .total = ([.[]] | add)
+' results.json
+```
+
+For details on how individual policy queries evaluated, add `--trace`. The
+trace goes to stderr, so you can save it separately and keep the JSON report
+available for processing:
+
+```sh
+conftest test -o json --trace -p policy config.yaml >results.json 2>trace.log
+```
+
 ### TAP
 
 ```console
