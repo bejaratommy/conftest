@@ -131,6 +131,7 @@ func (r *VerifyRunner) Run(ctx context.Context) (output.CheckResults, []*tester.
 			checkResult.Skipped = []output.Result{outputResult}
 		} else {
 			checkResult.Successes++
+			checkResult.SuccessName = result.Package + "." + result.Name
 		}
 
 		results = append(results, checkResult)

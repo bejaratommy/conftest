@@ -62,9 +62,13 @@ func (j *JUnit) Output(results CheckResults) error {
 			namespaceTests[ns] = append(namespaceTests[ns], &skippedTest)
 		}
 
+		successName := result.FileName
+		if result.SuccessName != "" {
+			successName += " - " + result.SuccessName
+		}
 		for s := 0; s < result.Successes; s++ {
 			successfulTest := parser.Test{
-				Name:   j.formatTestName(result.FileName, ""),
+				Name:   successName,
 				Result: parser.PASS,
 			}
 
