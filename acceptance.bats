@@ -159,6 +159,13 @@
     [[ "$output" =~ "Error: report flag is not supported with tap output" ]]
 }
 
+@test "Verify JUnit output names passing tests from the same file" {
+    run ./conftest verify --policy ./examples/kubernetes/policy -o junit --junit-hide-message
+    [ "$status" -eq 0 ]
+    [[ "$output" == *'base_test.rego - data.main.test_services_not_denied"'* ]]
+    [[ "$output" == *'base_test.rego - data.main.test_services_issue_warning"'* ]]
+}
+
 @test "Verify command does not support report flag with junit output" {
     run ./conftest verify --policy ./examples/report/policy -o junit --report fails
     [[ "$output" =~ "Error: report flag is not supported with junit output" ]]

@@ -33,6 +33,9 @@ For integration with CI systems, additional outputters are available.
 - `junit`
 - `azuredevops`
 
+With `conftest verify --output junit`, passing Rego unit tests include the
+policy filename and the fully qualified test rule in each JUnit test case name.
+
 ```
 $ conftest test -p examples/kubernetes/policy/ examples/kubernetes/service.yaml --output github
 ::group::Testing "examples/kubernetes/service.yaml" against 5 policies in namespace "main"

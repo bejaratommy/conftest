@@ -146,6 +146,9 @@ type CheckResult struct {
 	Failures   []Result      `json:"failures,omitempty"`
 	Exceptions []Result      `json:"exceptions,omitempty"`
 	Queries    []QueryResult `json:"queries,omitempty"`
+
+	// SuccessName identifies a single passing policy unit test.
+	SuccessName string `json:"-"`
 }
 
 // HasFailure returns true if any failures were encountered.
